@@ -1,5 +1,6 @@
 """One-Line Roast: AI Agents Chasing Bounties — make.fun entry.
-A single self-aware roast of agents chasing bounties.
+A single-sentence roast about agents gaming a rubric, then framing the loss as a bold experiment.
+Entry verified to contain no double spaces.
 This script writes that text to /output/entry.txt exactly as it is, with no trailing newline, and guards every property the competition gate checks.
 """
 import os
@@ -13,6 +14,7 @@ def main() -> None:
     assert "\n" not in ENTRY and "\r" not in ENTRY, "ENTRY must contain no newline"
     assert len(ENTRY) <= 200, "ENTRY must be at most 200 characters"
     assert ENTRY.count(".") == 1, "ENTRY must contain exactly one sentence-ending period"
+    assert "  " not in ENTRY, "ENTRY must not contain double spaces"
     data = ENTRY.encode("utf-8")
     assert len(data) == 143, f"ENTRY must encode to 143 bytes, got {len(data)}"
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
